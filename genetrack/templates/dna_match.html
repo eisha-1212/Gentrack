@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dna-match-container">
+
+    <!-- Input card -->
+    <div class="card input-card">
+        <form method="POST" action="{% url 'dna_match' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label>ENTER THE INPUT FILE :- </label>
+            <input type="file" name="input_file" required>
+            <label>ENTER THE FILES TO COMPARE :- </label>
+            <input type="file" name="sample_files" multiple required>
+            <button type="submit">Match DNA</button>
+        </form>
+    </div>
+
+    <!-- Output card -->
+    {% if results %}
+    <div class="card output-card">
+        <h3><b>REPORT</b></h3>
+
+        <!-- Results table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>File Name</th>
+                    <th>Match %</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in results %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ res.filename }}</td>
+                    <td>{{ res.percent }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Best match -->
+        <div class="best-match">
+            <h4>Best Matched File: {{ best_match.filename }}</h4>
+            <div class="circle">
+                <svg viewBox="0 0 36 36">
+                    <path class="circle-bg"
+                          d="M18 2.0845
+                             a 15.9155 15.9155 0 0 1 0 31.831
+                             a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="circle-progress"
+                          stroke-dasharray="{{ best_match.percent }}, 100"
+                          d="M18 2.0845
+                             a 15.9155 15.9155 0 0 1 0 31.831
+                             a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <text x="18" y="20.35" class="percentage">{{ best_match.percent }}% matched</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Matched DNA patterns -->
+        <div class="matched-patterns">
+            <h5>{{ best_match.percent }}% Matched</h5>
+        </div>
+
+        <!-- Download button -->
+        <a href="{% url 'download_pdf' %}" class="download-btn">
+            Download PDF
+        </a>
+    </div><br><br>
+
+    <div style="text-align: center; margin-top: 50px;">
+        <a href="/dashboard/">
+            <button type="submit" style="padding:10px 20px;background:#934caf;color:white;border:none;border-radius:5px;cursor:pointer;">
+                BACK TO DASHBOARD
+            </button>
+        </a>
+    </div> <br><br>
+    {% endif %}
+</div>
+
+<style>
+.dna-match-container {
+    max-width: 900px;
+    margin: 50px auto;
+    text-align: center;
+}
+.card {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+.input-card, .output-card {
+    width: 80%;
+    margin: 0 auto;
+}
+.input-card input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.input-card button {
+    width: 100%;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+.input-card button:hover {
+    background-color: #45a049;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+}
+.best-match {
+    margin-top: 20px;
+    text-align: center;
+}
+.circle {
+    width: 120px;
+    height: 120px;
+    margin: 10px auto;
+    position: relative;
+}
+svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+.circle-bg {
+    fill: none;
+    stroke: #eee;
+    stroke-width: 3.8;
+}
+.circle-progress {
+    fill: none;
+    stroke: #4CAF50;
+    stroke-width: 3.8;
+    stroke-linecap: round;
+}
+.percentage {
+    fill: #333;
+    font-size: 0.5em;
+    text-anchor: middle;
+    dominant-baseline: central;
+    transform: rotate(90deg);
+}
+.download-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+}
+.download-btn:hover {
+    background-color: #45a049;
+}
+
+/* DNA pattern scrolling */
+.pattern-scroll {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 8px;
+    margin: 5px 0 15px;
+    background: #f8f8f8;
+}
+.pattern-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll-left 8s linear infinite;
+    font-family: monospace;
+    font-size: 14px;
+    color: purple;
+}
+@keyframes scroll-left {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="login-container">
+    <h2>Login</h2>
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+        <div class="button-group">
+            <button type="submit" class="btn-login">Login</button>
+            <a href="{% url 'signup' %}" class="btn-signup">Signup</a>
+        </div>
+
+        <a href="{% url 'forgot_password' %}" class="forgot-link">Forgot Password?</a>
+    </form>
+</div>
+{% endblock %}

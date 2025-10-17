@@ -1,0 +1,31 @@
+disease_name,description,symptom1,symptom2,symptom3,symptom4,advice
+Leaf Blight,Fungal infection causing leaf spots,Brown spots,Yellowing leaves,Leaf curling,Remove infected leaves
+Root Rot,Overwatering causes root decay,Wilting,Soft roots,Yellow leaves,Stem decay,Improve soil drainage
+Powdery Mildew,White fungal growth on leaves,White powder,Leaf distortion,Yellowing,Reduced yield,Use fungicide
+Downy Mildew,Fungal-like infection,Yellow spots,Leaf curling,Downward leaf growth,Stunted growth,Remove infected leaves
+Anthracnose,Fungal disease causing dark lesions,Dark spots,Leaf necrosis,Fruit rot,Stem lesions,Apply fungicide
+Bacterial Wilt,Bacterial infection of xylem,Wilting,Leaf yellowing,Stem collapse,Root rot,Remove infected plants
+Fusarium Wilt,Fungal infection in vascular tissue,Yellow leaves,Wilting,Stem browning,Reduced growth,Rotate crops
+Leaf Spot,Fungal leaf lesions,Brown spots,Yellowing,Leaf drop,Defoliation,Use resistant varieties
+Stem Canker,Fungal disease on stems,Sunken lesions,Stem cracking,Wilting,Dieback,Prune infected stems
+Leaf Curl,Viral disease causing leaf curling,Curled leaves,Yellowing,Stunted growth,Reduced yield,Use resistant varieties
+Yellow Mosaic Virus,Viral infection causing yellowing,Yellow patches,Mottling,Leaf deformation,Reduced yield,Use virus-free seeds
+Stem Gall,Abnormal swelling on stems,Swelling,Stem distortion,Growth retardation,Leaf curling,Prune affected areas
+Blossom End Rot,Calcium deficiency in fruits,Dark spots,Fruit collapse,Water-soaked lesions,Leaf tip burn,Apply calcium
+Leaf Rust,Fungal pustules on leaves,Orange pustules,Leaf yellowing,Defoliation,Reduced photosynthesis,Use resistant varieties
+Stem Rust,Fungal infection on stems,Reddish pustules,Stem cracking,Wilting,Reduced growth,Fungicide application
+Flower Drop,Premature flower abscission,Flower drop,Reduced fruit set,Leaf yellowing,Stunted growth,Improve nutrition
+Fruit Rot,Fungal decay of fruits,Soft spots,Discoloration,Mold growth,Fruit collapse,Remove infected fruits
+Leaf Necrosis,Cell death in leaves,Brown necrotic spots,Yellowing,Leaf curling,Leaf drop,Remove affected leaves
+Root Knot Nematode,Nematode infection causing root galls,Root galls,Stunted growth,Yellowing leaves,Wilting,Use nematode-resistant varieties
+Bacterial Leaf Spot,Bacterial lesions on leaves,Water-soaked spots,Leaf yellowing,Defoliation,Reduced yield,Remove infected leaves
+Cotton Leaf Curl,Viral disease on cotton,Leaf curling,Mottling,Yellowing,Stunted growth,Use resistant varieties
+Fungal Wilt,Fungal blockage of vascular tissue,Wilting,Yellow leaves,Stem browning,Reduced growth,Rotate crops
+Black Rot,Bacterial infection causing black lesions,Black lesions,Leaf yellowing,Stem decay,Fruit rot,Remove infected parts
+Clubroot,Soil-borne pathogen causing root swelling,Swollen roots,Wilting,Yellowing,Stunted growth,Use resistant varieties
+Leaf Scorch,Environmental stress causing leaf burn,Brown edges,Leaf curling,Yellowing,Premature leaf drop,Adjust irrigation
+Verticillium Wilt,Fungal vascular disease,Wilting,Yellow leaves,Stunted growth,Leaf drop,Rotate crops
+Cercospora Leaf Spot,Fungal leaf spots,Small brown spots,Leaf yellowing,Defoliation,Reduced photosynthesis,Apply fungicide
+Botrytis Gray Mold,Fungal gray mold on plants,Gray mold,Leaf lesions,Flower rot,Fruit rot,Remove infected tissues
+Tomato Mosaic Virus,Viral disease in tomatoes,Mottling,Leaf distortion,Yellowing,Reduced yield,Use virus-free seeds
+Cucumber Mosaic Virus,Viral disease in cucumbers,Mottling,Leaf curling,Yellowing,Reduced growth,Use resistant varieties

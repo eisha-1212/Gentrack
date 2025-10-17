@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display:flex;justify-content:center;align-items:center;flex-direction:column;margin-top:30px;">
+  <div style="background:white;box-shadow:0px 4px 8px rgba(0,0,0,0.2);border-radius:10px;padding:20px;width:600px;">
+    <h2 style="text-align:center;color:#333;">🔬 Species Identification</h2>
+    
+    <form method="POST" enctype="multipart/form-data" style="margin-top:20px;text-align:center;">
+      {% csrf_token %}
+      <label for="dna_file"><b>Upload DNA File:</b></label><br><br>
+      <input type="file" name="dna_file" required style="margin-bottom:15px;"><br>
+      <button type="submit" style="padding:10px 20px;background:#4CAF50;color:white;border:none;border-radius:5px;cursor:pointer;">
+        Analyze
+      </button>
+    </form>
+  </div>
+</div>
+
+{% if result %}
+<div style="margin-top:30px;display:flex;justify-content:center;">
+  <div style="background:white;box-shadow:0px 4px 8px rgba(0,0,0,0.2);border-radius:10px;padding:20px;width:700px;">
+    <h3 style="color:#444;">📑 Report</h3>
+    {% if result.error %}
+      <p>{{ result.error }}</p>
+    {% else %}
+      <p><b>Gene ID:</b> {{ result.gene_id }}</p>
+      <p><b>Gene Name:</b> {{ result.gene_name }}</p>
+      <p><b>Species Name:</b> {{ result.species_name }}</p>
+      <p><b>Common Name:</b> {{ result.common_name }}</p>
+      <p><b>Scientific Name:</b> {{ result.scientific_name }}</p>
+      <p><b>Taxonomy:</b> {{ result.taxonomy }}</p>
+      <p><b>Historical Note:</b> {{ result.historical_note }}</p>
+      <p><b>Geographic Distribution:</b> {{ result.geographic_distribution }}</p>
+      <p><b>Uses:</b> {{ result.uses }}</p>
+    {% endif %}
+    <br><br>
+    <div style="text-align: center; margin-top: 15px;">
+        <a href="{% url 'download_report' %}">
+            <button style="padding:10px 20px;background:#934caf;color:white;border:none;border-radius:5px;cursor:pointer;">
+                Download PDF
+            </button>
+        </a>
+    </div>
+
+  </div>
+</div><br><br><br>
+<div style="text-align: center; margin-top: 50px;">
+    <a href="/dashboard/">
+        <button type="submit" style="padding:10px 20px;background:#934caf;color:white;border:none;border-radius:5px;cursor:pointer;">
+            BACK TO DASHBOARD
+        </button>
+    </a>
+</div>
+<br><br><br><br><br>
+{% endif %}
+{% endblock %}

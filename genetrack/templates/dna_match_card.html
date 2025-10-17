@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DNA Match Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            font-size: 12px;
+        }
+        h2, h3 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            table-layout: fixed;
+            word-wrap: break-word;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 6px 8px;
+            text-align: center;
+            word-break: break-all;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .best-match {
+            margin-top: 20px;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+        .pattern-block {
+            margin-top: 10px;
+            white-space: pre-wrap;
+            background: #f8f8f8;
+            padding: 8px;
+            border: 1px solid #ccc;
+            font-family: monospace;
+            font-size: 10px;
+            word-break: break-all;
+            page-break-inside: avoid;
+            text-align: left;
+        }
+        .circle {
+            width: 120px;
+            height: 120px;
+            margin: 10px auto;
+            position: relative;
+        }
+        svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        .circle-bg {
+            fill: none;
+            stroke: #eee;
+            stroke-width: 3.8;
+        }
+        .circle-progress {
+            fill: none;
+            stroke: #4CAF50;
+            stroke-width: 3.8;
+            stroke-linecap: round;
+        }
+        .percentage-text {
+            fill: #333;
+            font-size: 10px;
+            text-anchor: middle;
+            dominant-baseline: central;
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <h2>DNA Match Report</h2>
+
+    {% if results %}
+        <h3>All Matches</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sr. No</th>
+                    <th>File Name</th>
+                    <th>Match %</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in results %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ res.filename }}</td>
+                    <td>{{ res.percent }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if best_match %}
+        <div class="best-match">
+            <h3>Best Matched File: {{ best_match.filename }}</h3>
+
+            <!-- Percentage Circle -->
+            <div class="circle">
+                <svg viewBox="0 0 36 36">
+                    <path class="circle-bg"
+                          d="M18 2.0845
+                             a 15.9155 15.9155 0 0 1 0 31.831
+                             a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="circle-progress"
+                          stroke-dasharray="{{ best_match.percent }}, 100"
+                          d="M18 2.0845
+                             a 15.9155 15.9155 0 0 1 0 31.831
+                             a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <text x="18" y="20.35" class="percentage-text">{{ best_match.percent }}% matched</text>
+                </svg>
+            </div>
+
+            <h4>Input Sequence:</h4>
+            <div class="pattern-block">{{ input_sequence }}</div>
+
+            <h4>Sample Sequence:</h4>
+            <div class="pattern-block">{{ best_sequence }}</div>
+        </div>
+        {% endif %}
+    {% else %}
+        <p>No matches available.</p>
+    {% endif %}
+</body>
+</html>

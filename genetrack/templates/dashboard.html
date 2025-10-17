@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="card-grid">
+        
+        <!-- DNA Match Card -->
+        <div class="card">
+            <img src="{% static 'images/dna_match.png' %}" alt="DNA Match">
+            <h3>DNA Sequence Matching</h3>
+            <a href="/dna-match/" class="btn-card">Go</a>
+        </div>
+
+        <!-- Mutation Checker Card -->
+        <div class="card">
+            <img src="{% static 'images/mutation.png' %}" alt="Mutation Checker">
+            <h3>Mutation Checker</h3>
+            <a href="{% url 'mutation_checker:dashboard' %}" class="btn-card">Go</a>
+        </div>
+
+        <!-- Species Identification Card -->
+        <div class="card">
+            <img src="{% static 'images/identify.png' %}" alt="Species Identification">
+            <h3>Species Identification</h3>
+            <a href="/species_identify/" class="btn-card">Go</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
